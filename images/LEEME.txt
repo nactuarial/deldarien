@@ -1,0 +1,12 @@
+Guardar aquí las ocho imágenes con estos nombres exactos:
+
+hero.jpg
+tagua.jpg
+canasta.jpg
+cacao.jpg
+productor.jpg
+viaje-piragua.jpg
+viaje-aves.jpg
+viaje-golfo.jpg
+
+Los prompts para generarlas están en ../README.md

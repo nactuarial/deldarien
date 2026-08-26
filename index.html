@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del Darién — mercado y certificado de origen</title>
+<meta name="description" content="Artesanía, cosecha y viajes de la provincia de Darién, Panamá. Un solo lugar, con certificado de origen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1410; --panel: #132019; --panel2: #1B2B22;
+    --fg: #EAF3E8; --muted: #8FA68C; --soft: #BFD3BC; --light: #D3E2D0;
+    --green: #9AE66E; --teal: #23C4B6; --coral: #FF6B4A; --yellow: #FFC940;
+    --line: rgba(234,243,232,.14);
+    --pad: 52px;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:'Space Grotesk',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:var(--green); }
+  h1,h2,p { margin:0; }
+  .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; }
+  .ph { position:relative; overflow:hidden; background:var(--panel2);
+        background-image:repeating-linear-gradient(135deg,rgba(234,243,232,.06) 0 10px,transparent 10px 20px); }
+  .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .ph .note { position:absolute; left:16px; bottom:14px; font-size:12px; letter-spacing:.08em;
+               text-transform:uppercase; color:var(--muted); font-family:'IBM Plex Mono',monospace; }
+  .ph img:not([hidden]) ~ .note { display:none; }
+  .scrim { position:absolute; inset:0; pointer-events:none; }
+  .row { display:flex; align-items:center; justify-content:space-between; }
+  .pill { border-radius:100px; padding:5px 11px; border:1px solid currentColor; font-size:12px;
+          letter-spacing:.1em; text-transform:uppercase; }
+  .btn { display:inline-block; background:var(--green); color:var(--bg); padding:13px 24px;
+         border-radius:100px; font-weight:700; }
+  .btn:hover { color:var(--bg); opacity:.88; }
+  .btn-dark { background:var(--bg); color:var(--green); }
+  .btn-dark:hover { color:var(--green); }
+  .btn-ghost { display:inline-block; border:1px solid var(--green); color:var(--green);
+               padding:13px 24px; border-radius:100px; font-weight:700; }
+  header { display:flex; align-items:center; justify-content:space-between;
+           padding:22px var(--pad); border-bottom:1px solid var(--line); flex-wrap:wrap; gap:16px; }
+  nav { display:flex; gap:26px; font-size:15px; color:var(--soft); flex-wrap:wrap; }
+  .hero { position:relative; height:600px; }
+  .hero .copy { position:absolute; left:var(--pad); right:var(--pad); bottom:60px; pointer-events:none;
+                display:flex; flex-direction:column; gap:24px; max-width:820px; }
+  .hero h1 { font-size:78px; line-height:.98; letter-spacing:-.035em; text-wrap:balance; }
+  .cats { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+  .cats > div { padding:30px 26px; display:flex; flex-direction:column; gap:6px; border-right:1px solid var(--line); }
+  .cats > div:last-child { border-right:0; }
+  section { padding:60px var(--pad); display:flex; flex-direction:column; gap:28px; }
+  h2 { font-size:36px; font-weight:700; letter-spacing:-.02em; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .card { background:var(--panel); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card .ph { height:260px; }
+  .card .body { padding:22px; display:flex; flex-direction:column; gap:8px; }
+  .kicker { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .origen { margin:0 var(--pad) 60px; border-radius:18px; overflow:hidden;
+            display:grid; grid-template-columns:1fr 1fr; }
+  .origen .left { background:var(--green); color:var(--bg); padding:48px;
+                  display:flex; flex-direction:column; gap:18px; justify-content:center; }
+  .origen .right { background:var(--panel2); padding:48px; display:flex; flex-direction:column; gap:22px; justify-content:center; }
+  .step { display:flex; gap:16px; align-items:flex-start; }
+  .about { padding:0 var(--pad) 68px; display:grid; grid-template-columns:.85fr 1.15fr; gap:44px; align-items:center; }
+  .trips { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:22px; }
+  .trip { position:relative; height:340px; border-radius:14px; overflow:hidden; }
+  .trip .copy { position:absolute; left:26px; right:26px; bottom:26px; pointer-events:none;
+                display:flex; flex-direction:column; gap:6px; }
+  footer { border-top:1px solid var(--line); padding:44px var(--pad);
+           display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap; }
+  .fcols { display:flex; gap:36px; font-size:15px; color:var(--soft); }
+  .fcols div { display:flex; flex-direction:column; gap:8px; }
+  @media (max-width:1000px) {
+    :root { --pad: 24px; }
+    .hero { height:520px; }
+    .hero h1 { font-size:52px; }
+    .cats, .cards, .trips { grid-template-columns:1fr 1fr; }
+    .origen, .about { grid-template-columns:1fr; }
+    .about { gap:28px; }
+  }
+  @media (max-width:640px) {
+    nav { display:none; }
+    .hero h1 { font-size:38px; }
+    .cats, .cards, .trips { grid-template-columns:1fr; }
+    .hero { height:460px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="width:12px;height:12px;background:var(--green)"></div>
+    <div style="font-weight:700;font-size:20px;letter-spacing:-.01em">deldarien</div>
+  </div>
+  <nav>
+    <a href="#mercado">Mercado</a><a href="#mercado">Oficios</a><a href="#mercado">Cosecha</a>
+    <a href="#viajar">Viajar</a><a href="#origen">Origen</a>
+  </nav>
+  <a class="btn" href="#mercado" style="padding:11px 20px;font-size:14px">Entrar al mercado</a>
+</header>
+
+<div class="hero ph">
+  <img src="images/hero.jpg" alt="Río y selva del Darién" onerror="this.hidden=true">
+  <span class="note">images/hero.jpg</span>
+  <div class="scrim" style="background:linear-gradient(to top,rgba(11,20,16,.94) 0%,rgba(11,20,16,.72) 38%,rgba(11,20,16,.12) 78%)"></div>
+  <div class="copy">
+    <div style="display:flex;gap:10px;flex-wrap:wrap" class="mono">
+      <span class="pill" style="color:var(--green)">Artesanía</span>
+      <span class="pill" style="color:var(--teal)">Cosecha</span>
+      <span class="pill" style="color:var(--coral)">Arte</span>
+      <span class="pill" style="color:var(--yellow)">Turismo</span>
+    </div>
+    <h1>El Darién no se exporta. Se comparte.</h1>
+    <p style="font-size:19px;line-height:1.55;max-width:58ch;color:var(--light);text-wrap:pretty">Un solo lugar para comprar lo que hacen y cosechan las comunidades de la provincia, y para ir a verlo de cerca. Todo con certificado de origen.</p>
+  </div>
+</div>
+
+<div class="cats">
+  <div><span style="font-size:15px;color:var(--green)">Tagua y cocobolo</span><span style="font-size:14px;color:var(--muted)">Marfil vegetal tallado a mano</span></div>
+  <div><span style="font-size:15px;color:var(--teal)">Chunga y chaquira</span><span style="font-size:14px;color:var(--muted)">Cestería fina y cuentas</span></div>
+  <div><span style="font-size:15px;color:var(--coral)">Cacao y coco</span><span style="font-size:14px;color:var(--muted)">Cosecha de Chepigana y Pinogana</span></div>
+  <div><span style="font-size:15px;color:var(--yellow)">Golfo de San Miguel</span><span style="font-size:14px;color:var(--muted)">Pescado, camarón, langosta</span></div>
+</div>
+
+<section id="mercado">
+  <div class="row" style="align-items:baseline">
+    <h2>Recién llegado al acopio</h2>
+    <a href="#mercado" style="font-size:15px;color:var(--green)">Ver todo →</a>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="ph">
+        <img src="images/tagua.jpg" alt="Talla de tagua" onerror="this.hidden=true">
+        <span class="note">images/tagua.jpg</span>
+      </div>
+      <div class="body">
+        <span class="kicker" style="color:var(--green)">Tagua · Río Tuira</span>
+        <span style="font-size:19px;font-weight:700">Rana venenosa, talla pequeña</span>
+        <span style="font-size:15px;color:var(--muted)">Pieza única · B/. 48</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph">
+        <img src="images/canasta.jpg" alt="Canasta de chunga" onerror="this.hidden=true">
+        <span class="note">images/canasta.jpg</span>
+      </div>
+      <div class="body">
+        <span class="kicker" style="color:var(--teal)">Cestería · Arimae</span>
+        <span style="font-size:19px;font-weight:700">Canasta de chunga, tinte de jagua</span>
+        <span style="font-size:15px;color:var(--muted)">6 semanas de tejido · B/. 320</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ph">
+        <img src="images/cacao.jpg" alt="Cacao en grano" onerror="this.hidden=true">
+        <span class="note">images/cacao.jpg</span>
+      </div>
+      <div class="body">
+        <span class="kicker" style="color:var(--coral)">Despensa · Chepigana</span>
+        <span style="font-size:19px;font-weight:700">Cacao en grano, cosecha 2026</span>
+        <span style="font-size:15px;color:var(--muted)">Saco de 5 kg · B/. 74</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="origen" id="origen">
+  <div class="left">
+    <span class="mono" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase">Certificado de origen</span>
+    <h2 style="font-size:38px;line-height:1.04">Si no viene del Darién, no lleva el sello.</h2>
+    <p style="font-size:17px;line-height:1.55;max-width:42ch">Cada producto se registra en el acopio con su productor, su comunidad y su material. El sello es la garantía de que el dinero regresa al territorio.</p>
+    <a class="btn btn-dark" href="#origen" style="align-self:flex-start">Cómo verificamos</a>
+  </div>
+  <div class="right">
+    <div class="step">
+      <span class="mono" style="font-size:13px;color:var(--green)">01</span>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:17px;font-weight:700">Acopio en IFAD - Yaviza</span>
+        <span style="font-size:15px;color:var(--muted)">Recibimos, pesamos y documentamos cada entrega.</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="mono" style="font-size:13px;color:var(--teal)">02</span>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:17px;font-weight:700">Ficha pública por pieza</span>
+        <span style="font-size:15px;color:var(--muted)">Nombre, oficio, comunidad y precio en origen.</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="mono" style="font-size:13px;color:var(--yellow)">03</span>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:17px;font-weight:700">Envío nacional e internacional</span>
+        <span style="font-size:15px;color:var(--muted)">Desde Panamá, con empaque del acopio.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="about">
+  <div class="ph" style="height:380px;border-radius:14px">
+    <img src="images/productor.jpg" alt="Artesana trabajando" onerror="this.hidden=true">
+    <span class="note">images/productor.jpg</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:18px">
+    <span class="mono" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">Quiénes están detrás</span>
+    <h2 style="font-size:38px;line-height:1.05">Cada pieza tiene un nombre y un río.</h2>
+    <p style="font-size:17px;line-height:1.65;max-width:56ch;color:var(--soft);text-wrap:pretty">Los talleres emberá y wounaan trabajan la tagua y el cocobolo con madera y semillas caídas. Las canastas de chunga se tejen a mano durante semanas. La producción baja en piragua por los ríos hasta el acopio, y de ahí sale con su ficha.</p>
+    <a class="btn-ghost" href="#origen" style="align-self:flex-start">Conocer a los productores</a>
+  </div>
+</div>
+
+<section id="viajar" style="padding-top:0">
+  <div class="row" style="align-items:baseline">
+    <h2>Ir al Darién</h2>
+    <a href="#viajar" style="font-size:15px;color:var(--yellow)">Todas las experiencias →</a>
+  </div>
+  <div class="trips">
+    <div class="trip ph">
+      <img src="images/viaje-piragua.jpg" alt="Piragua en el río" onerror="this.hidden=true">
+      <span class="note">images/viaje-piragua.jpg</span>
+      <div class="scrim" style="background:linear-gradient(to top,rgba(11,20,16,.9),rgba(11,20,16,0) 60%)"></div>
+      <div class="copy">
+        <span style="font-size:22px;font-weight:700">Tres días en comunidad</span>
+        <span style="font-size:15px;color:var(--light)">Piragua, talleres de talla y cocina darienita.</span>
+      </div>
+    </div>
+    <div class="trip ph">
+      <img src="images/viaje-aves.jpg" alt="Selva del parque nacional" onerror="this.hidden=true">
+      <span class="note">images/viaje-aves.jpg</span>
+      <div class="scrim" style="background:linear-gradient(to top,rgba(11,20,16,.9),rgba(11,20,16,0) 60%)"></div>
+      <div class="copy">
+        <span style="font-size:20px;font-weight:700">Aves del parque</span>
+        <span style="font-size:15px;color:var(--light)">Ruta guiada con baquianos locales.</span>
+      </div>
+    </div>
+    <div class="trip ph">
+      <img src="images/viaje-golfo.jpg" alt="Manglar y pesca artesanal" onerror="this.hidden=true">
+      <span class="note">images/viaje-golfo.jpg</span>
+      <div class="scrim" style="background:linear-gradient(to top,rgba(11,20,16,.9),rgba(11,20,16,0) 60%)"></div>
+      <div class="copy">
+        <span style="font-size:20px;font-weight:700">Golfo de San Miguel</span>
+        <span style="font-size:15px;color:var(--light)">Pesca artesanal y manglares.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span style="font-size:22px;font-weight:700">deldarien.com</span>
+    <span style="font-size:15px;color:var(--muted)">Centro de acopio, marca y certificado de origen del Darién.</span>
+  </div>
+  <div class="fcols">
+    <div><a href="#mercado">Mercado</a><a href="#viajar">Viajar</a></div>
+    <div><a href="#origen">Vender</a><a href="#origen">Mayoristas</a></div>
+    <div><a href="#origen">Sello</a><a href="#origen">Contacto</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
